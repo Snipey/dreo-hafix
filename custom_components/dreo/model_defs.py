@@ -30,8 +30,8 @@ _MODEL_SPECS: dict[str, tuple[str, tuple[int, int], list[str]]] = {
     "DBTF04S": (DreoDeviceType.FAN, (1, 12), _TOWER_FAN_PRESET_MODES),
     "DR-HTF005S": (DreoDeviceType.FAN, (1, 12), _TOWER_FAN_PRESET_MODES),
     "DR-HTF007S": (DreoDeviceType.FAN, (1, 8), _TOWER_FAN_PRESET_MODES),
-    "DR-HTF008S": (DreoDeviceType.FAN, (1, 12), _TOWER_FAN_PRESET_MODES),
-    "DBTF08S": (DreoDeviceType.FAN, (1, 12), _TOWER_FAN_PRESET_MODES),
+    "DR-HTF008S": (DreoDeviceType.FAN, (1, 5), _TOWER_FAN_PRESET_MODES),
+    "DBTF08S": (DreoDeviceType.FAN, (1, 5), _TOWER_FAN_PRESET_MODES),
     "DR-HTF009S": (DreoDeviceType.FAN, (1, 9), _TOWER_FAN_PRESET_MODES),
     "DR-HTF010S": (DreoDeviceType.FAN, (1, 12), _TOWER_FAN_PRESET_MODES),
     # Circulation Fans
