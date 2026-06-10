@@ -118,6 +118,10 @@ class DreoFan(DreoEntity, FanEntity):
         self._speed_range = tuple(fan_config.get(DreoFeatureSpec.SPEED_RANGE, []))
         self._attr_preset_modes = fan_config.get(DreoFeatureSpec.PRESET_MODES, [])
 
+        if self._speed_range:
+            num_speeds = self._speed_range[1] - self._speed_range[0] + 1
+            self._attr_percentage_step = 100.0 / num_speeds
+
     @callback
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -250,6 +254,10 @@ class DreoCirculationFan(DreoEntity, FanEntity):
         self._attr_preset_modes = fan_config.get(DreoFeatureSpec.PRESET_MODES, [])
         self._speed_range = tuple(fan_config.get(DreoFeatureSpec.SPEED_RANGE, []))
 
+        if self._speed_range:
+            num_speeds = self._speed_range[1] - self._speed_range[0] + 1
+            self._attr_percentage_step = 100.0 / num_speeds
+
     @callback
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -366,6 +374,10 @@ class DreoHecFan(DreoEntity, FanEntity):
         )
         self._speed_range = tuple(fan_config.get(DreoFeatureSpec.SPEED_RANGE, []))
         self._attr_preset_modes = fan_config.get(DreoFeatureSpec.PRESET_MODES, [])
+
+        if self._speed_range:
+            num_speeds = self._speed_range[1] - self._speed_range[0] + 1
+            self._attr_percentage_step = 100.0 / num_speeds
 
         humidity_range = fan_config.get(DreoFeatureSpec.HUMIDITY_RANGE, [])
         if humidity_range:
@@ -565,6 +577,10 @@ class DreoCeilingFan(DreoEntity, FanEntity):
         self._speed_range = tuple(fan_config.get(DreoFeatureSpec.SPEED_RANGE, []))
         self._attr_preset_modes = fan_config.get(DreoFeatureSpec.PRESET_MODES, [])
 
+        if self._speed_range:
+            num_speeds = self._speed_range[1] - self._speed_range[0] + 1
+            self._attr_percentage_step = 100.0 / num_speeds
+
     @callback
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -683,6 +699,10 @@ class DreoHapFan(DreoEntity, FanEntity):
         self._speed_range = tuple(fan_config.get(DreoFeatureSpec.SPEED_RANGE, []))
 
         self._attr_preset_modes = fan_config.get(DreoFeatureSpec.PRESET_MODES, [])
+
+        if self._speed_range:
+            num_speeds = self._speed_range[1] - self._speed_range[0] + 1
+            self._attr_percentage_step = 100.0 / num_speeds
 
     @callback
     def _handle_coordinator_update(self) -> None:
