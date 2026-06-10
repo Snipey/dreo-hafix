@@ -172,7 +172,9 @@ class DreoFan(DreoEntity, FanEntity):
             return
 
         await self.async_execute_fan_common_command(
-            DreoErrorCode.SET_SPEED_FAILED, percentage=percentage
+            DreoErrorCode.SET_SPEED_FAILED,
+            percentage=percentage,
+            preset_mode="Normal",
         )
 
     async def async_oscillate(self, *, oscillating: bool) -> None:
@@ -202,6 +204,16 @@ class DreoFan(DreoEntity, FanEntity):
 
         if preset_mode is not None:
             command_params[DreoDirective.MODE] = preset_mode
+        elif (
+            DreoDirective.SPEED in command_params
+            and DreoDirective.MODE not in command_params
+        ):
+            mode = self._attr_preset_mode or (
+                self._attr_preset_modes[0] if self._attr_preset_modes else "Normal"
+            )
+            if mode:
+                command_params[DreoDirective.MODE] = mode
+
         if oscillate is not None:
             command_params[DreoDirective.OSCILLATE] = oscillate
 
